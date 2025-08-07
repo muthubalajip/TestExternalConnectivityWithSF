@@ -1,0 +1,33 @@
+swagger: "2.0"
+info:
+  title: Countries API
+  description: Retrieves a list of countries
+  version: "1.0"
+host: countriesnow.space
+basePath: /api/v0.1
+schemes:
+  - https
+paths:
+  /countries:
+    get:
+      summary: Get list of countries
+      operationId: getCountries
+      produces:
+        - application/json
+      responses:
+        200:
+          description: Successful response
+          schema:
+            type: object
+            properties:
+              error:
+                type: boolean
+              msg:
+                type: string
+              data:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    country:
+                      type: string
